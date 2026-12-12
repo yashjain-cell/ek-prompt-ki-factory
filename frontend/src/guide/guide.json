@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "title": "How FactoryX works",
+  "intro": {
+    "headline": "An autonomous software factory: you describe a change, a team of AI agents builds, tests, reviews and delivers it.",
+    "summary": "You give FactoryX a git repository and a requirement written in plain words. Its agents analyse the code, plan small tasks, write code and tests in separate git branches, merge their work, run your project's real tests, repair what fails, have the result independently reviewed, and hand you a verified branch, a patch and a report. Your own branches are never changed unless you approve a merge.",
+    "why": [
+      { "icon": "help", "title": "The problem", "text": "Small and medium code changes take a lot of routine work: reading the code, planning, writing, testing, fixing and reviewing. AI tools can help, but they often claim success without proof." },
+      { "icon": "verified", "title": "What FactoryX changes", "text": "Every claim needs evidence. A test only counts as passed if it really ran and passed, and a task is only VERIFIED when it is merged, checked, reviewed and meets its acceptance criteria." },
+      { "icon": "models", "title": "Free models, used wisely", "text": "It routes each job to a suitable free model, falls back to another one when a provider is slow or rate-limited, and records every token it spends." },
+      { "icon": "human", "title": "You stay in control", "text": "You can pause, resume or stop at any time. When the factory cannot continue on its own it stops and asks you, and every human action is recorded with a name and a reason." }
+    ]
+  },
+  "capabilities": [
+    { "icon": "agents", "title": "A team of AI agents", "text": "Analyst, planner, coder, tester, debugger and reviewer. Each has one job and must return a checked, structured answer." },
+    { "icon": "branch", "title": "Safe, isolated git work", "text": "Each task works in its own git worktree. Finished work is merged into a FactoryX integration branch (factoryx/<project>/integration), never into your branches." },
+    { "icon": "testing", "title": "Your real checks", "text": "It finds the project's own test, build, lint and type-check commands (npm, pnpm, yarn, pytest, ruff, mypy, Go, Rust, Maven, Gradle, .NET, Makefile) and runs them on the merged code." },
+    { "icon": "repair", "title": "Self-healing", "text": "When a check fails or the reviewer finds a serious problem, a debugger agent gets the real error output, finds the root cause and fixes it. Then everything is checked again, within repair limits." },
+    { "icon": "review", "title": "Independent review", "text": "A reviewer judges the complete change against the requirement and acceptance criteria. It sees the code and the real check results, never the developers' own claims." },
+    { "icon": "gate", "title": "Quality gate", "text": "Each planned task is marked VERIFIED, UNVERIFIED (evidence missing) or BLOCKED (evidence against it). Missing evidence is never treated as a pass." },
+    { "icon": "delivery", "title": "Delivery and report", "text": "A patch file and a final report (JSON and Markdown) built only from recorded data. Merging into one of your branches happens only when you approve it." },
+    { "icon": "dashboard", "title": "Live command centre", "text": "This dashboard shows progress, agents, tasks, models, tokens, every event, quality results and the decisions waiting for you, updated live." }
+  ],
+  "workflow": {
+    "lead": "Every project moves through the same phases. The Pipeline on the Overview tab shows where it is right now.",
+    "steps": [
+      {
+        "id": "create", "icon": "create", "title": "Create the project", "phase": "IDLE", "tab": "New project",
+        "what": "You give the project a name, the path to a git repository on this machine, and the requirement in plain words.",
+        "input": "Project name, repository path (a git repository, or an empty folder for a brand-new app), requirement, and optionally the Confidential option.",
+        "output": "A new project in IDLE status. Nothing runs yet.",
+        "responsible": "You, in the New project tab"
+      },
+      {
+        "id": "start", "icon": "start", "title": "Start it", "phase": "IDLE → ANALYZING", "tab": "Overview",
+        "what": "Press Start in Factory controls. Every control asks for a reason and records it under your operator name.",
+        "input": "Your operator name (top right) and a short reason.",
+        "output": "The factory begins the analysis.",
+        "responsible": "You, in Factory controls on the Overview tab"
+      },
+      {
+        "id": "analyze", "icon": "analyze", "title": "Analyse the repository", "phase": "ANALYZING", "tab": "Agents",
+        "what": "The analyst agent reads a snapshot of the repository (up to 400 file names and the README) together with your requirement.",
+        "input": "The repository and the requirement.",
+        "output": "A summary, the tech stack, the files that matter, risks and open questions.",
+        "responsible": "Analyst agent"
+      },
+      {
+        "id": "plan", "icon": "plan", "title": "Plan small tasks", "phase": "PLANNING", "tab": "Tasks",
+        "what": "The planner splits the work into small coder and tester tasks. Each task has acceptance criteria, the files it touches and its dependencies. Tasks that touch the same file run one after another so they never clash.",
+        "input": "The requirement and the analysis.",
+        "output": "An ordered task list, visible on the Tasks board.",
+        "responsible": "Planner agent"
+      },
+      {
+        "id": "build", "icon": "code", "title": "Write code and tests", "phase": "EXECUTING", "tab": "Tasks",
+        "what": "Coder and tester agents work in parallel where possible, each in its own git worktree that starts from the latest merged code. Their changes are committed and merged into the integration branch. A failed attempt is retried (3 attempts by default).",
+        "input": "One task with its acceptance criteria and the current file contents.",
+        "output": "A commit per task, merged into factoryx/<project>/integration.",
+        "responsible": "Coder and tester agents"
+      },
+      {
+        "id": "integrate", "icon": "branch", "title": "Confirm the integration", "phase": "INTEGRATING", "tab": "Activity",
+        "what": "FactoryX checks with git itself that every finished task's work really is on the integration branch.",
+        "input": "The integration branch and the finished tasks.",
+        "output": "A confirmed integrated change (commits, changed files, size of the change).",
+        "responsible": "The orchestrator"
+      },
+      {
+        "id": "test", "icon": "testing", "title": "Run the real checks", "phase": "TESTING", "tab": "Quality",
+        "what": "On a fresh copy of the integrated code, FactoryX runs every test, build, lint and type-check command it discovered. If a check fails, a debugger agent repairs it and the checks run again as a new round.",
+        "input": "The integrated code and the project's own commands.",
+        "output": "Numbered test rounds with real pass and fail counts and output, shown on the Quality tab.",
+        "responsible": "Test runner, plus the debugger agent for repairs"
+      },
+      {
+        "id": "review", "icon": "review", "title": "Independent review and quality gate", "phase": "REVIEWING", "tab": "Quality",
+        "what": "The reviewer reads the whole change and gives a verdict on every acceptance criterion. Critical or major findings go back for repair, followed by testing and a fresh review. When the review is clean, the quality gate marks each task VERIFIED, UNVERIFIED or BLOCKED.",
+        "input": "The full change, the requirement, the acceptance criteria and the real check results.",
+        "output": "Review findings, criterion verdicts with evidence, and a verdict per task.",
+        "responsible": "Reviewer agent and the quality gate"
+      },
+      {
+        "id": "deliver", "icon": "delivery", "title": "Deliver", "phase": "DELIVERING → COMPLETED", "tab": "Overview",
+        "what": "FactoryX writes a patch and the final report, keeps the integration branch, and the project becomes COMPLETED. If you want the change in one of your branches, approve a merge.",
+        "input": "The verified integration branch.",
+        "output": "changes.patch, report.json and report.md under FACTORYX_HOME/deliveries/<project>, plus the branch factoryx/<project>/integration.",
+        "responsible": "Delivery phase. Merging needs your approval (Approve merge on the Overview tab)."
+      }
+    ],
+    "hold": {
+      "title": "When the factory needs you",
+      "text": "If something cannot be solved automatically (a check that cannot run here, repair limits reached, no usable model, a task out of retries), the project stops as BLOCKED or FAILED with the reason. The Human decisions tab lists it; fix the cause and press Resume, or cancel."
+    }
+  },
+  "tabs": [
+    {
+      "name": "Overview", "icon": "dashboard",
+      "purpose": "The home screen: control the selected project and see its overall state at a glance.",
+      "can": ["Start, pause, resume or safely stop the project", "Follow the Pipeline from requirement to delivery", "See task counts, active agents and models, elapsed and estimated remaining time, tokens (actual and estimated), git commits and test results", "Open the final report, or the report so far", "After completion, approve merging the delivery into one of your branches"],
+      "how": "Every button asks for a reason and records it under your operator name. Stages the factory does not have yet (Specification, Security) are shown as not available, never as passed.",
+      "when": "Start here for every project, and come back to check progress.",
+      "next": "Watch the work in Agents and Tasks; when the project completes, open the final report."
+    },
+    {
+      "name": "Agents", "icon": "agents",
+      "purpose": "See each AI agent role and what it is doing.",
+      "can": ["See every role (analyst, planner, coder, tester, debugger, reviewer) and whether it is active", "See which model each agent is using", "Click an agent to see its tasks, attempts, model, duration, files changed and log"],
+      "how": "The cards are built from the agent registry and this project's tasks and events.",
+      "when": "When you want to know who is working on what, or why a task took several attempts.",
+      "next": "Open Tasks for the full board, or Models for the models behind the agents."
+    },
+    {
+      "name": "Tasks", "icon": "tasks",
+      "purpose": "A board of every task in the project.",
+      "can": ["See tasks in columns: Backlog, Ready, In progress, Review, Testing, Blocked, Completed", "Search tasks and filter them by agent", "See each task's model, tokens, duration, and failed attempts"],
+      "how": "A task is Ready when everything it depends on is done. Columns come from the real task status.",
+      "when": "During planning and development, to follow the work task by task.",
+      "next": "When all tasks are done, the project moves to integration and testing. See Quality."
+    },
+    {
+      "name": "Models", "icon": "models",
+      "purpose": "The AI models and providers the factory can use, and their health.",
+      "can": ["See each model's provider, whether it is allowed under the free-only policy, availability, assigned agents, requests, tokens, rate limits, latency and last error", "Reload the model configuration after editing models.json or .env", "Refresh the providers' model catalogues"],
+      "how": "Models come from models.json, keys from .env. In competition mode only free models are allowed. The router picks a suitable model per job and falls back to another one on errors or rate limits.",
+      "when": "When setting up models, after you receive new ones, or when calls fail or slow down.",
+      "next": "See what those models cost in tokens on the Tokens tab."
+    },
+    {
+      "name": "Tokens", "icon": "tokens",
+      "purpose": "Where the project's tokens went.",
+      "can": ["See model calls and input and output tokens", "Tell actual counts (reported by the provider) apart from estimated ones", "Break tokens down per model, provider, agent and task, and over time"],
+      "how": "Every model call is recorded with its token counts. When a provider does not report usage, the count is estimated and labelled ESTIMATED.",
+      "when": "To understand cost and usage, or to compare models.",
+      "next": "Look at the Activity tab for the events behind the calls."
+    },
+    {
+      "name": "Activity", "icon": "activity",
+      "purpose": "A live, time-ordered feed of everything that happens.",
+      "can": ["Follow agents starting and finishing, model switches, rate limits, commits, test runs, reviews, errors and human actions", "Filter by event type and by agent or person"],
+      "how": "Events stream in live. If the connection drops, missed events are fetched when it comes back.",
+      "when": "To see exactly what happened and when, for example while debugging a blocked project.",
+      "next": "Decisions that need you appear on the Human decisions tab."
+    },
+    {
+      "name": "Change requests", "icon": "change",
+      "purpose": "Changing the requirement while a project is running.",
+      "can": ["Not available yet. The form is shown but disabled."],
+      "how": "Planned: impact analysis, pausing only the affected work, re-planning and regression tests.",
+      "when": "For now, create a new project with the updated requirement.",
+      "next": "—",
+      "status": "coming"
+    },
+    {
+      "name": "Quality", "icon": "gate",
+      "purpose": "The evidence that the delivered code is right.",
+      "can": ["See the latest round of checks: each command, status, pass/fail/skip counts, duration, and its full output", "See the latest code review: findings by severity with file, line and the requirement they relate to", "See the quality gate per task: VERIFIED, UNVERIFIED or BLOCKED, each condition, and every acceptance criterion with its evidence"],
+      "how": "Everything here comes from real executions and the independent review of the exact code being delivered. The security audit section is not available yet.",
+      "when": "After testing and review, or whenever you want proof rather than claims.",
+      "next": "A clean review leads to delivery; the final report repeats this evidence."
+    },
+    {
+      "name": "Human decisions", "icon": "human",
+      "purpose": "What needs a person, and a record of what people did.",
+      "can": ["See blocked or failed projects and tasks with the reason", "Resume or cancel a blocked project", "Retry or cancel a task that ran out of attempts", "Read the audit trail of every human action: time, person, action and reason"],
+      "how": "The factory stops and asks instead of guessing. Every action you take is recorded.",
+      "when": "When the tab shows (!) or a project is BLOCKED or FAILED.",
+      "next": "After you resume, the project continues from the phase where it stopped."
+    },
+    {
+      "name": "New project", "icon": "create",
+      "purpose": "Give the factory a new piece of work.",
+      "can": ["Enter a project name, a repository path and the requirement", "Mark the project Confidential so only local models may see its code"],
+      "how": "The repository must be a git repository, or an empty folder for a brand-new app (FactoryX runs git init there). The project is created IDLE and nothing runs until you press Start.",
+      "when": "Whenever you have a new requirement for a repository.",
+      "next": "You are taken to the Overview tab; press Start there."
+    }
+  ],
+  "gettingStarted": {
+    "steps": [
+      { "title": "Check the factory is running", "text": "The chip at the top shows Factory ready. Server offline means the backend isn't running: start it first. No AI model available means check .env and models.json." },
+      { "title": "Check the models", "text": "Open the Models tab: at least one model should be usable. Models are set in models.json and their keys in .env. After a change, press Reload config." },
+      { "title": "Enter your operator name", "text": "Top right. Every action you take is recorded under this name." },
+      { "title": "Create a project", "text": "In New project, enter a name, the path of a git repository (or an empty folder for a new app), and a clear requirement." },
+      { "title": "Press Start", "text": "On the Overview tab, in Factory controls. Give a short reason." },
+      { "title": "Watch it work", "text": "Follow the Pipeline, the Agents and Tasks tabs and the Activity feed." },
+      { "title": "Answer when asked", "text": "If the project becomes BLOCKED, read the reason on the Human decisions tab, fix it, then Resume." },
+      { "title": "Collect the result", "text": "When COMPLETED, open the final report and, if you want, approve merging the delivery into your branch." }
+    ],
+    "example": {
+      "title": "Example requirement",
+      "text": "Add a total_items() method to Inventory in inventory.py that returns the sum of all quantities (0 when empty), with pytest tests.",
+      "note": "Good requirements say what should change, where, and how to know it works. The factory turns that last part into acceptance criteria."
+    }
+  },
+  "tips": [
+    { "icon": "tip", "text": "One clear, testable requirement per project works best. Mention the file or module if you know it." },
+    { "icon": "tip", "text": "Projects whose repository has tests get the strongest evidence: tasks can only be VERIFIED when checks really ran." },
+    { "icon": "warning", "text": "Code is sent to external model providers. Until secret redaction exists, use repositories without real keys or passwords, or mark the project Confidential (needs a local model provider)." },
+    { "icon": "tip", "text": "Your branches stay untouched. Review the patch or the integration branch before approving a merge." }
+  ],
+  "faq": [
+    { "q": "Will FactoryX change my code or my branches?", "a": "Not without you. It works on its own branches (factoryx/<project>/...) in separate folders. Your branches change only when you press Approve merge after the project is COMPLETED, and only by a fast-forward or a normal merge, never a forced one." },
+    { "q": "What does BLOCKED mean?", "a": "The factory needs a person. The reason is shown on the Overview and Human decisions tabs. Fix the cause (for example a missing tool, or a model key) and press Resume; it continues from where it stopped." },
+    { "q": "What do VERIFIED, UNVERIFIED and BLOCKED mean for a task?", "a": "VERIFIED: merged, checks passed, review clean, every acceptance criterion met with evidence. UNVERIFIED: some evidence is missing, for example the repository has no tests. BLOCKED: there is evidence against it, for example a failing check." },
+    { "q": "What happens when tests fail?", "a": "A debugger agent gets the real error output and fixes the root cause, then every check runs again. By default it tries at most 2 repairs per failing check and 5 per project, then it stops and asks you, with the full repair history." },
+    { "q": "Which AI models does it use?", "a": "The ones in models.json. In competition mode only free models are allowed, and GPT and Claude families are refused. To use different models, edit models.json (keys go in .env) and press Reload config on the Models tab. No restart is needed." },
+    { "q": "What if a model is slow, rate-limited or down?", "a": "The router waits as the provider asks, temporarily stops using a model that keeps failing, and falls back to another suitable model. If none is usable, the project is BLOCKED with a clear reason instead of failing silently." },
+    { "q": "Why are some tokens 'estimated'?", "a": "Some providers do not report token usage. Then FactoryX estimates it and always labels it ESTIMATED, kept separate from the actual counts." },
+    { "q": "Where are the results?", "a": "The branch factoryx/<project>/integration in your repository, plus changes.patch, report.json and report.md under FACTORYX_HOME/deliveries/<project>. View final report on the Overview tab shows the report too." },
+    { "q": "Is there a separate specification stage?", "a": "Not yet. Today your requirement is the specification, and the planner turns it into acceptance criteria per task. The Pipeline shows Specification and Security as not available." },
+    { "q": "Why do I need an operator name?", "a": "Every human action (start, pause, resume, retry, cancel, merge) is recorded with who did it and why. You can read it on the Human decisions tab." }
+  ],
+  "comingSoon": [
+    { "title": "Change requests", "text": "Changing the requirement of a running project, with impact analysis." },
+    { "title": "Security audit", "text": "Automatic checks for leaked secrets and unsafe code before delivery." },
+    { "title": "Specification versions", "text": "A versioned specification produced from the requirement." },
+    { "title": "Secret redaction", "text": "Hiding keys and passwords before code is sent to external models." }
+  ]
+}

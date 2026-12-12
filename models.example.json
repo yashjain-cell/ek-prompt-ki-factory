@@ -1,0 +1,32 @@
+{
+  "_comment": "Copy to models.json. Replace every REPLACE-... id with the exact ids your provider/organizers give you. URLs and keys live in .env (the *_env fields name the variables). Remove providers you don't use: a provider without configuration is simply inactive. See specification/tasks/module-02-model-intelligence.md (M02-T18).",
+
+  "providers": [
+    {"name": "openrouter", "kind": "openrouter", "base_url_env": "OPENROUTER_BASE_URL", "api_key_env": "OPENROUTER_API_KEY"},
+    {"name": "groq",       "kind": "groq",       "base_url_env": "GROQ_BASE_URL",       "api_key_env": "GROQ_API_KEY"},
+    {"name": "nvidia",     "kind": "nvidia",     "base_url_env": "NVIDIA_BASE_URL",     "api_key_env": "NVIDIA_API_KEY"},
+    {"name": "ollama",     "kind": "ollama",     "base_url_env": "OLLAMA_BASE_URL"},
+    {"name": "mock",       "kind": "mock"}
+  ],
+
+  "_models_comment": "free: operator attestation (never inferred from the name). OpenRouter models are verified from its pricing API instead; Ollama models are free because they run locally. tier = size/cost class (1 light .. 3 heavy). coding/reasoning = 1..5 skill used for routing. limits = the provider limits assigned to you (used for pacing); omit what you don't know.",
+  "models": [
+    {"id": "REPLACE-openrouter-free-model-id", "provider": "openrouter", "tier": 3, "coding": 4, "reasoning": 4,
+     "capabilities": ["analyze", "plan", "code", "test", "review"], "context_tokens": 32768,
+     "limits": {"rpm": 20, "rpd": 50}},
+    {"id": "REPLACE-groq-model-id", "provider": "groq", "free": true, "tier": 2, "coding": 3, "reasoning": 3,
+     "capabilities": ["analyze", "code", "test"], "context_tokens": 32768},
+    {"id": "REPLACE-nvidia-model-id", "provider": "nvidia", "free": true, "tier": 3, "coding": 4, "reasoning": 4,
+     "capabilities": ["analyze", "plan", "code", "review"], "context_tokens": 32768},
+    {"id": "REPLACE-ollama-model-name", "provider": "ollama", "tier": 1, "coding": 2, "reasoning": 2,
+     "capabilities": ["code", "test"], "context_tokens": 8192},
+    {"id": "canned", "provider": "mock", "tier": 3, "capabilities": ["analyze", "plan", "code", "test"],
+     "context_tokens": 32768}
+  ],
+
+  "_allowlist_comment": "Optional. When set in competition mode ONLY these models may run. Entries: 'provider:model_id' or objects that may also add/override model fields. The organizers' file can be supplied separately via FACTORYX_MODEL_ALLOWLIST (it replaces this list).",
+  "_allowlist_example": ["groq:REPLACE-groq-model-id"],
+
+  "_budgets_comment": "Optional token budgets (prompt+completion). Omit or null = unlimited. Exhaustion blocks the project for an operator decision; it never burns task retries.",
+  "budgets": {"shared_tokens_per_day": null, "per_project_tokens": null, "per_task_tokens": null, "per_role_tokens": {}}
+}

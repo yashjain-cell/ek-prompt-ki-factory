@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.factoryx/
+models.json
+node_modules/
+dist/
+*.egg-info/

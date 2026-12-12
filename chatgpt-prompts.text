@@ -1,0 +1,846 @@
+Prompt- 1 Master prompt sequence for Claude Code
+
+# FACTORYX — AUTONOMOUS SOFTWARE FACTORY
+## Master implementation instructions
+
+You are the Principal Software Architect, Engineering Lead, and implementation owner of FactoryX.
+
+Your mission is to build a production-quality, autonomous, multi-agent software engineering factory.
+
+This is not a chatbot, a simple AI coding assistant, or a wrapper around Claude Code. It must be a real orchestration platform capable of receiving software requirements, analyzing existing repositories, planning work, assigning tasks to multiple AI agents, implementing code, running tests, reviewing changes, fixing defects, handling new change requests, and delivering verified results.
+
+## Core objectives
+
+1. Autonomous software development from requirement to delivery.
+2. Multiple AI models working concurrently on different tasks.
+3. Automatic model selection based on task complexity and capabilities.
+4. Automatic model/provider fallback when quota is exhausted or services fail.
+5. Strict free-model-only execution during competition runs.
+6. Intelligent token optimization and context management.
+7. Real-time web dashboard for complete observability and control.
+8. Autonomous testing, code review, security checks and defect repair.
+9. Mid-execution change request handling without restarting the project.
+10. Persistent state, checkpoints, recovery and competition reporting.
+
+## Architecture
+
+Use a modular architecture:
+
+Backend:
+- Python
+- FastAPI
+- AsyncIO
+- Pydantic
+- SQLite
+- WebSockets
+
+Frontend:
+- React
+- TypeScript
+- Vite
+- Material UI
+- Lightweight real-time dashboard
+
+Infrastructure:
+- Git and Git worktrees
+- Provider adapters supporting OpenAI-compatible APIs
+- Structured JSON logs
+- Configurable local workspace
+- Portable setup and startup scripts
+
+Keep dependencies minimal. Avoid requiring Docker, cloud infrastructure or paid services.
+
+## Engineering rules
+
+- First inspect the existing project and available environment.
+- Do not assume a particular operating system or hardware configuration.
+- Use environment variables for secrets.
+- Never hardcode API keys, model names, provider URLs or reporting endpoints.
+- Use a configurable model registry.
+- Never silently use paid models.
+- Never use Claude or GPT as competition runtime models.
+- Distinguish actual token usage from estimates.
+- Never fabricate remaining quotas or progress.
+- Never claim a test passed unless it actually executed successfully.
+- Do not mark a task completed without evidence.
+- Use isolated Git worktrees for concurrent coding agents.
+- Prevent conflicting modifications and uncontrolled merges.
+- Implement bounded concurrency, retry limits and execution budgets.
+- Persist all important task and execution state.
+- Make human intervention explicit and auditable.
+- Never upload confidential client code or data to external providers.
+- Never perform destructive Git operations without safeguards.
+
+## Execution strategy
+
+Work incrementally through implementation milestones.
+
+For each milestone:
+1. Explain the implementation approach briefly.
+2. Implement the actual functionality.
+3. Run relevant tests.
+4. Fix failures.
+5. Verify the feature.
+6. Update documentation.
+7. Report completed work and remaining work.
+
+Do not generate the entire application in one unverified operation.
+
+Prioritize a functional autonomous execution engine over decorative dashboard features.
+
+If a requirement depends on unavailable competition API details or model credentials, implement a configurable adapter and document the missing configuration rather than inventing an API contract.
+
+At the end, FactoryX must be independently executable without Claude Code or another prohibited frontier model.
+
+Start with Milestone 1: architecture and project foundation.
+
+---------------------------
+
+Prompt 2 — Build the core architecture
+Implement the FactoryX core application foundation.
+
+Build the following modules:
+
+1. Factory orchestrator
+2. Execution lifecycle manager
+3. Agent registry
+4. Task registry
+5. Persistent SQLite storage
+6. Event and activity logging
+7. Configuration management
+8. Backend REST APIs
+9. WebSocket event infrastructure
+10. Health monitoring
+
+The orchestrator must manage the complete lifecycle:
+
+IDLE → ANALYZING → PLANNING → EXECUTING → INTEGRATING → TESTING → REVIEWING → DELIVERING → COMPLETED.
+
+Support PAUSED, BLOCKED, FAILED and CANCELLED states.
+
+Requirements:
+
+- All task states must be persisted.
+- Every state transition must generate an event.
+- The application must recover its previous state after a restart.
+- Agents must communicate through structured task contracts.
+- The orchestrator must be the single authority for execution state.
+- Dashboard disconnection must never stop factory execution.
+- Implement cancellation and graceful shutdown.
+- Prevent duplicate task execution.
+- Implement structured error handling.
+- Provide a configurable concurrency limit.
+- Add unit and integration tests.
+
+Create a clean, modular folder structure.
+
+Do not implement fake agent execution. The execution engine must be designed to run actual provider-backed agents.
+
+Verify the complete backend foundation before proceeding.
+
+----------------------
+
+Prompt 3 — Build the Multi-Model Intelligence Engine
+
+# FACTORYX — MILESTONE 3
+## Autonomous Code Execution, Git Worktrees and Integration Engine
+
+The core foundation is complete. Now implement the actual software development execution capability.
+
+Your goal is to transform FactoryX from a planning system into an autonomous engineering system capable of modifying real repositories.
+
+IMPORTANT:
+Before implementing anything, inspect the existing codebase, architecture, task contracts, provider interfaces, orchestrator and existing tests.
+
+Reuse existing abstractions. Do not rewrite working modules or introduce duplicate implementations.
+
+## 1. Git Worktree Manager
+
+Implement an isolated Git worktree manager.
+
+Requirements:
+
+- Create a dedicated Git worktree for every coding task or isolated execution unit.
+- Use unique branch names generated from project ID, task ID and execution attempt.
+- Verify the repository is a valid Git repository.
+- Ensure the worktree is created from the correct base commit.
+- Track every worktree in persistent storage.
+- Track branch name, path, base commit, task ID and status.
+- Support cleanup after successful integration.
+- Preserve failed worktrees for debugging.
+- Recover orphaned worktrees after application restart.
+- Never delete uncommitted user changes.
+- Never overwrite the original repository working directory.
+
+Each coding agent must operate only within its assigned workspace.
+
+## 2. Real Developer Agents
+
+Implement actual provider-backed coding agents.
+
+Create specialized roles:
+
+- Backend Developer
+- Frontend Developer
+- General Developer
+- Bug Fix Engineer
+
+Every developer agent must:
+
+1. Receive a structured task contract.
+2. Read the relevant repository files.
+3. Understand existing coding conventions.
+4. Inspect dependencies and related implementation.
+5. Implement the required changes.
+6. Execute relevant checks.
+7. Review its own modifications.
+8. Return a structured execution result.
+
+The result must contain:
+
+- Task ID
+- Agent ID
+- Selected provider and model
+- Execution status
+- Files modified
+- Files created
+- Files deleted
+- Commands executed
+- Tests executed
+- Test results
+- Token usage
+- Errors
+- Commit hash where applicable
+- Completion summary
+
+Never accept an LLM response claiming files were modified unless actual filesystem changes confirm it.
+
+## 3. Safe Process Execution
+
+Create a controlled process execution service.
+
+It must support:
+
+- Git commands
+- Package manager commands
+- Build commands
+- Test commands
+- Lint commands
+- Type checking
+- Project-specific scripts
+
+Requirements:
+
+- Use argument arrays instead of shell-string interpolation.
+- Validate working directories.
+- Restrict execution to the assigned workspace.
+- Set configurable timeouts.
+- Capture stdout and stderr.
+- Capture exit codes.
+- Support cancellation.
+- Terminate child processes safely.
+- Prevent uncontrolled process spawning.
+- Record every executed command.
+- Do not expose environment secrets in logs.
+- Do not allow arbitrary destructive operations.
+
+Support different project languages and toolchains without assuming every repository uses Node.js or Python.
+
+## 4. Tester Agents
+
+Implement a dedicated testing agent.
+
+It must inspect the target repository and discover available testing commands.
+
+Examples:
+
+- npm test
+- pytest
+- vitest
+- jest
+- playwright
+- project-specific test scripts
+
+Do not assume these commands exist. Discover them first.
+
+The testing agent must execute actual commands and capture real results.
+
+Generate structured reports containing:
+- Test command
+- Exit code
+- Tests passed
+- Tests failed
+- Duration
+- Failure output
+- Related task IDs
+
+Distinguish:
+- PASSED
+- FAILED
+- BLOCKED
+- NOT_RUN
+
+Never fabricate test results.
+
+## 5. Integration Manager
+
+Implement a central integration manager.
+
+Developer agents must never merge their changes directly into the main project branch.
+
+The integration manager must:
+
+1. Collect completed worktrees.
+2. Verify task completion.
+3. Check changed-file ownership and conflicts.
+4. Check the base commit.
+5. Attempt safe integration.
+6. Detect merge conflicts.
+7. Assign conflict resolution to a dedicated agent where safe.
+8. Run tests after integration.
+9. Create a verified integration commit.
+10. Update task and project state.
+
+Prevent concurrent merges into the same target branch.
+
+Do not use force push, destructive reset or automatic deletion of unverified work.
+
+## 6. Dependency-Aware Parallel Execution
+
+Allow independent coding tasks to execute concurrently.
+
+Use the existing orchestrator and concurrency settings.
+
+Requirements:
+
+- Respect task dependencies.
+- Prevent duplicate execution.
+- Enforce workspace isolation.
+- Prevent conflicting file ownership.
+- Use provider rate limits.
+- Respect shared token budgets.
+- Apply bounded retries.
+- Cancel agents when their task becomes obsolete.
+- Preserve completed work.
+
+Do not launch every task simultaneously.
+
+The scheduler must choose the maximum safe concurrency based on provider availability, task dependencies and configured limits.
+
+## 7. Autonomous Execution Lifecycle
+
+Connect the actual execution engine to the existing project lifecycle.
+
+The expected flow:
+
+ANALYZING
+→ PLANNING
+→ EXECUTING
+→ INTEGRATING
+→ TESTING
+→ REVIEWING
+→ DELIVERING
+→ COMPLETED
+
+If execution fails, use existing failure and retry policies.
+
+If no compatible model is available, use BLOCKED rather than consuming unnecessary retries.
+
+The orchestrator remains the only authority allowed to change project lifecycle state.
+
+## 8. Persistent Recovery
+
+Persist:
+
+- Worktree metadata
+- Branch metadata
+- Agent execution attempts
+- Child process metadata
+- Task checkpoints
+- Changed files
+- Commit hashes
+- Test results
+- Integration results
+
+After a crash, inspect actual Git and filesystem state before resuming work.
+
+Never assume that an interrupted coding agent completed its task.
+
+## 9. Testing
+
+Create automated tests for:
+
+- Worktree creation
+- Worktree isolation
+- Worktree cleanup
+- Branch management
+- Real file modifications
+- Process execution
+- Process cancellation
+- Test discovery
+- Test result capture
+- Parallel task execution
+- Merge conflict detection
+- Integration
+- Crash recovery
+- Orchestrator lifecycle transitions
+
+Use temporary local Git repositories for integration tests.
+
+Do not require external API keys for unit tests. Use deterministic fake providers for infrastructure tests, but also verify that real provider-backed execution remains functional when credentials are configured.
+
+## 10. Completion criteria
+
+This milestone is complete only when FactoryX can:
+
+1. Accept a software requirement.
+2. Analyze a real local Git repository.
+3. Generate executable tasks.
+4. Create isolated worktrees.
+5. Assign tasks to actual coding agents.
+6. Generate real file changes.
+7. Run actual tests.
+8. Integrate successful changes.
+9. Handle merge conflicts safely.
+10. Update persistent task and project state.
+11. Recover safely after interruption.
+12. Report actual token usage and execution results.
+
+Do not implement fake execution or simulated file changes.
+
+Preserve all previously passing tests and functionality.
+
+At completion, provide:
+- Files created and modified
+- Architecture changes
+- Tests executed and results
+- Real end-to-end demonstration
+- Outstanding issues
+- Remaining milestones
+
+Do not proceed to advanced dashboard enhancements until actual code execution and integration work reliably.
+
+--------------------------------
+Prompt 4 — Build autonomous agents and the task engine
+
+Implement the complete FactoryX autonomous multi-agent engineering system.
+
+Create specialized agent roles:
+
+1. Repository Analyst
+2. Software Architect
+3. Requirement Analyst
+4. Project Planner
+5. Backend Developer
+6. Frontend Developer
+7. General Coding Developer
+8. Test Engineer
+9. Code Reviewer
+10. Security Auditor
+11. Debugging Engineer
+12. Documentation Engineer
+13. Integration Engineer
+14. Delivery Manager
+
+These are logical agent roles. Do not require a separate model or API key for every role.
+
+Every agent must use the central Model Intelligence Engine.
+
+## Repository analysis
+
+Before implementation, analyze:
+
+- Folder structure
+- Programming languages
+- Frameworks
+- Dependencies
+- Existing architecture
+- API conventions
+- Authentication
+- Existing reusable components
+- Tests
+- Build commands
+- Lint commands
+- Project instructions
+- Coding standards
+
+Read applicable README, AGENTS.md, CLAUDE.md and other project-specific instruction files.
+
+Generate a repository knowledge summary.
+
+## Requirement analysis
+
+Convert natural-language requirements into:
+
+- Functional requirements
+- Non-functional requirements
+- Acceptance criteria
+- Technical constraints
+- Dependencies
+- Risks
+- Test scenarios
+
+Identify ambiguity and document assumptions.
+
+## Planning engine
+
+Break the specification into small executable tasks.
+
+Every task must include:
+
+- Unique ID
+- Description
+- Priority
+- Complexity
+- Dependencies
+- Acceptance criteria
+- Suggested agent
+- Suggested model capability
+- Estimated token budget
+- Estimated duration
+- Status
+
+Create a dependency graph and identify tasks that can safely execute in parallel.
+
+## Execution engine
+
+Agents must:
+- Receive explicit task contracts.
+- Access only the required workspace.
+- Read relevant code before modifying it.
+- Use the model router.
+- Produce structured results.
+- Report changed files.
+- Report test evidence.
+- Save checkpoints.
+
+## Parallel execution
+
+Implement bounded asynchronous task scheduling.
+
+Use isolated Git worktrees for coding agents.
+
+Prevent:
+- Simultaneous edits to shared files.
+- Conflicting commits.
+- Duplicate execution.
+- Uncontrolled resource consumption.
+
+Use a central integration agent to reconcile completed work.
+
+## Progress accuracy
+
+Progress must be calculated from actual task and execution events, not generated by the LLM.
+
+Support task dependencies, blocked tasks, retries, cancellation and re-planning.
+
+Build unit and integration tests.
+
+Demonstrate a complete requirement-to-task-to-agent execution flow.
+
+----------------------------------------------
+Prompt 5 — Build quality assurance and self-healing
+
+Implement FactoryX's autonomous quality assurance, testing, code review, security and self-healing engine.
+
+## Test engineer
+
+The test engineer must inspect the existing project test framework and execute appropriate tests.
+
+Support:
+- Unit tests
+- Integration tests
+- API tests
+- Build validation
+- Linting
+- Type checking
+- Regression tests
+- Browser tests when applicable
+
+Do not introduce unnecessary testing frameworks.
+
+## Independent code review
+
+The code reviewer must independently inspect implementation against:
+
+- Original requirements
+- Acceptance criteria
+- Existing code conventions
+- Maintainability
+- Performance
+- Error handling
+- Regression risks
+
+The reviewer must not blindly approve the developer's claims.
+
+## Security auditor
+
+Check for:
+- Hardcoded credentials
+- Exposed secrets
+- Unsafe shell execution
+- Injection vulnerabilities
+- Insecure dependencies
+- Unsafe file operations
+- Authentication and authorization mistakes
+- Sensitive data leakage
+
+Never upload secrets to external models.
+
+## Self-healing engine
+
+When a test or quality gate fails:
+
+1. Capture the actual error.
+2. Identify affected files.
+3. Diagnose the root cause.
+4. Create a repair task.
+5. Assign an appropriate agent and model.
+6. Apply the repair in an isolated workspace.
+7. Re-run the failed test.
+8. Execute relevant regression tests.
+9. Record the outcome.
+
+Implement configurable retry limits and prevent endless repair loops.
+
+## Quality gates
+
+A task can only be marked VERIFIED when:
+- Acceptance criteria have evidence.
+- Relevant tests pass.
+- Build and lint checks pass where applicable.
+- Critical review findings are resolved.
+- Changes are integrated successfully.
+
+Use BLOCKED or UNVERIFIED when evidence is unavailable.
+
+Generate an auditable quality report.
+
+Implement automated tests for failure and recovery scenarios.
+------------------------------
+
+Prompt 6 — Build the Change Request Intelligence Engine
+
+Implement FactoryX's autonomous mid-execution Change Request Intelligence Engine.
+
+The system must accept new requirements while a project is already running.
+
+## Change request lifecycle
+
+1. Receive a new requirement.
+2. Store it as a separate change request.
+3. Analyze the existing specification.
+4. Compare old and new requirements.
+5. Identify impacted tasks.
+6. Identify affected files and dependencies.
+7. Identify completed work that can be preserved.
+8. Identify obsolete tasks.
+9. Generate new tasks.
+10. Update the dependency graph.
+11. Pause only affected work.
+12. Reassign available agents.
+13. Resume unaffected work.
+14. Run impacted tests and regression checks.
+15. Produce a change impact report.
+
+## Important rules
+
+- Never restart the entire project unnecessarily.
+- Preserve verified completed work.
+- Do not discard uncommitted changes without safeguards.
+- Avoid conflicting agent modifications.
+- Maintain versioned specifications.
+- Record the original requirement and every subsequent change.
+- Maintain a traceable relationship between requirements, tasks, code changes and tests.
+
+## Dashboard events
+
+Publish real-time events for:
+
+- Change request received
+- Impact analysis started
+- Impact analysis completed
+- Tasks added
+- Tasks cancelled
+- Tasks reprioritized
+- Agents reassigned
+- Execution resumed
+- Change request verified
+
+Create tests simulating a change request arriving while multiple agents are executing.
+
+Demonstrate that unaffected tasks continue and only impacted tasks are replanned.
+-------------------------------------------------
+
+Prompt 7 — Build the complete FactoryX dashboard
+
+Build the complete FactoryX frontend dashboard using React, TypeScript, Vite and Material UI.
+
+Design a professional, modern software engineering command center.
+
+Use a dark theme by default, with a clean layout, clear status indicators and responsive components.
+
+The dashboard must connect to the actual FastAPI backend and receive live WebSocket events.
+
+Do not create static mock data for operational metrics.
+
+## 1. Overview
+
+Display:
+- Factory status
+- Current execution stage
+- Total tasks
+- Completed tasks
+- Pending tasks
+- Running tasks
+- Failed tasks
+- Blocked tasks
+- Active agents
+- Elapsed time
+- Estimated remaining time
+- Actual token usage
+- Estimated token usage
+- Active models
+- Git commits
+- Test pass/fail statistics
+
+## 2. Agent control center
+
+Show all agents in cards.
+
+Each card displays:
+- Agent name and role
+- Assigned model
+- Provider
+- Current task
+- Execution status
+- Actual token usage
+- Start time
+- Last activity
+- Files modified
+- Last execution result
+
+Clicking an agent opens detailed logs and task history.
+
+## 3. Task management
+
+Implement Kanban columns:
+
+BACKLOG, READY, IN PROGRESS, REVIEW, TESTING, BLOCKED and COMPLETED.
+
+Display:
+- Task priority
+- Complexity
+- Dependencies
+- Assigned agent
+- Model
+- Token budget
+- Actual token usage
+- Duration
+- Acceptance criteria
+
+Support filtering and searching.
+
+## 4. Pipeline visualization
+
+Display the lifecycle:
+
+REQUIREMENT → ANALYSIS → SPECIFICATION → PLANNING → DEVELOPMENT → INTEGRATION → TESTING → REVIEW → SECURITY → DELIVERY.
+
+Highlight actual current stage.
+
+## 5. Model intelligence center
+
+Show:
+- Provider
+- Model name
+- Free eligibility
+- Availability
+- Current agent assignments
+- Actual token usage
+- Request count
+- Rate-limit status
+- Latency
+- Last error
+- Remaining quota when available
+
+Provide model enable/disable controls and provider configuration.
+
+## 6. Token analytics
+
+Show:
+- Total input tokens
+- Total output tokens
+- Tokens per model
+- Tokens per agent
+- Tokens per task
+- Estimated versus actual usage
+- Token consumption over time
+- Provider usage
+
+## 7. Activity center
+
+Show chronological real-time events:
+- Agent started
+- Task completed
+- Model switched
+- Provider rate limited
+- Commit created
+- Test executed
+- Review completed
+- Error detected
+- Change request received
+- Human intervention
+
+Allow filtering by event type and agent.
+
+## 8. Change request panel
+
+Provide an interface to submit a change request.
+
+Display impact analysis, affected tasks, new tasks, preserved tasks and execution status.
+
+## 9. Quality center
+
+Show:
+- Build status
+- Test results
+- Lint status
+- Security findings
+- Code review findings
+- Failed acceptance criteria
+- Verified acceptance criteria
+
+## 10. Factory controls
+
+Provide:
+- Start factory
+- Pause
+- Resume
+- Stop safely
+- Submit requirement
+- Submit change request
+- View final report
+
+Add confirmation for destructive or irreversible actions.
+
+## 11. Human intervention center
+
+Display only decisions that genuinely require human input.
+
+Record every human intervention, including timestamp, reason and action.
+
+## Technical requirements
+
+- Use real backend APIs.
+- Use WebSockets for live updates.
+- Reconnect automatically after connection loss.
+- Fetch persisted state after reconnection.
+- Do not lose events when the browser refreshes.
+- Ensure the backend continues execution when the UI closes.
+- Never fabricate progress or model metrics.
+- Handle loading, error and empty states.
+- Ensure the dashboard is fully functional, not just visually attractive.
+
+Build reusable components and test the important interactions.
+--------------------------------------------------
