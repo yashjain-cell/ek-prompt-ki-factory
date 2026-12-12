@@ -63,7 +63,7 @@ From a repository URL (it is cloned into `.factoryx\repos\`):
 
 ```powershell
 $body = @{ name = "my-job"; repo_url = "https://github.com/<owner>/<repo>.git";
-           requirement = (Get-Content problem.md -Raw); actor = "me" } | ConvertTo-Json
+           requirement = [IO.File]::ReadAllText("$PWD\problem.md"); actor = "me" } | ConvertTo-Json
 $p = Invoke-RestMethod -Method Post http://127.0.0.1:8700/api/projects -ContentType 'application/json' -Body $body
 Invoke-RestMethod -Method Post "http://127.0.0.1:8700/api/projects/$($p.id)/start" -ContentType 'application/json' -Body '{"actor":"me","reason":"start"}'
 ```

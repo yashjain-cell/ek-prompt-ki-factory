@@ -336,3 +336,10 @@ def test_unmet_criterion_goes_back_for_repair(env, fake):
         assert f["severity"] == "major" and f["message"].startswith("Acceptance criterion not met: GET /hello returns 200")
         await close_orch(o)
     run(go())
+
+
+def test_vitest_counts_are_read_through_colour_codes():
+    from factoryx.workspace.checks import parse_counts
+    out = ("\x1b[2m Test Files \x1b[22m \x1b[1m\x1b[32m1 passed\x1b[39m\x1b[22m\x1b[90m (1)\x1b[39m\n"
+           "\x1b[2m      Tests \x1b[22m \x1b[1m\x1b[32m3 passed\x1b[39m\x1b[22m\x1b[90m (3)\x1b[39m\n")
+    assert parse_counts(out) == (3, 0, 0)

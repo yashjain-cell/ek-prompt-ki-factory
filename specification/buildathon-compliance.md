@@ -18,7 +18,7 @@ Priority:
 
 | ID | Task | Priority | Today | Proposed home | Decision |
 |---|---|---|---|---|---|
-| BX-01 | Clean public repo: no company name, clean history, licence | P0 | ✗ commit emails use the company domain | M10 | pending |
+| BX-01 | Clean public repo: no company name, clean history, licence | P0 | ✓ github.com/yashjain-cell/ek-prompt-ki-factory, one commit, noreply identity, MIT, scan clean | M10 | done |
 | BX-02 | Factory Floor reporter: pipeline, heartbeat, stage_change, human_intervention | P0 | ✓ `tests/test_floor.py` | M08 | merged → M08-T03, M08-T05 |
 | BX-03 | Send `done` at the end, exactly once | P0 | ✓ after the push (COMPLETED follows a successful push) | M08 | merged → M08-T05 |
 | BX-04 | Clone a private GitHub repo with a token or SSH key | P0 | ✓ `repo_url` + `GITHUB_TOKEN` | M04 | merged → M04-T25 |
@@ -39,7 +39,7 @@ Priority:
 | BX-19 | Model setup for the day: OpenAI-compatible endpoint, shared rate limits | P1 | ✓ event model configured and pinged (see BX-25) | M02 | done (config only) |
 | BX-20 | Honest `human_interventions` running total | P1 | ◐ human actions are audited | M07 / M08 | pending |
 | BX-21 | Independent review required before every push | P1 | ◐ REVIEWING exists, not tied to a push | M05 | pending |
-| BX-22 | `INSTRUCTION.md`: run the factory, start a job, follow a job | P2 | ✗ | M10 | pending |
+| BX-22 | `INSTRUCTION.md`: run the factory, start a job, follow a job | P2 | ✓ written and published | M10 | done |
 | BX-23 | One command to start a job from a repo URL and a problem file | P2 | ✗ dashboard only | M07 | pending |
 | BX-24 | Pre-reveal rehearsal: the six checks on slide 22 | P2 | ✗ | M10 | pending |
 | BX-25 | Event model `qwen3-coder-next` wired as an `openai` provider | P0 | ✓ ping 200 | config | done (config only) |

@@ -18,6 +18,7 @@ ORDER = ("build", "lint", "typecheck", "test")
 INSTALL_POLICIES = ("lockfile", "allow", "deny")
 
 # the environment, not the code, is at fault
+ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 ENV_PATTERNS = re.compile(
     r"No module named (pytest|ruff|mypy|flake8)\b|is not recognized as an internal or external command|"
     r"command not found|: not found\b|Cannot find module '(jest|vitest|typescript|eslint)[^']*'|"
@@ -53,7 +54,7 @@ def _sum(text: str, pattern: str) -> int | None:
 
 def parse_counts(output: str) -> tuple[int | None, int | None, int | None]:
     """(passed, failed, skipped) from pytest, jest, vitest, mocha, go test or cargo test output; None if unknown."""
-    tail = output[-20_000:]
+    tail = ANSI.sub("", output[-20_000:])     # runners colour their summary (vitest), which hides the numbers
     # cargo: "test result: ok. 3 passed; 1 failed; 2 ignored" (one per test binary)
     if "test result:" in tail:
         return (_sum(tail, r"test result: \w+\. (\d+) passed"), _sum(tail, r"(\d+) failed;"),
