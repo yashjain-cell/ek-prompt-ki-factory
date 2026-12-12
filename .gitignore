@@ -7,3 +7,4 @@ models.json
 node_modules/
 dist/
 *.egg-info/
+.factoryx-event/
